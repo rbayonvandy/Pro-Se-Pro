@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f0f4ff;
+  --color-brand-100: #dbe4ff;
+  --color-brand-200: #bac8ff;
+  --color-brand-300: #91a7ff;
+  --color-brand-400: #748ffc;
+  --color-brand-500: #5c7cfa;
+  --color-brand-600: #4c6ef5;
+  --color-brand-700: #4263eb;
+  --color-brand-800: #3b5bdb;
+  --color-brand-900: #364fc7;
+  --color-brand-950: #1e3a8a;
+
+  --color-accent-400: #ffa94d;
+  --color-accent-500: #ff922b;
+  --color-accent-600: #fd7e14;
+
+  --color-surface-50: #fafbfc;
+  --color-surface-100: #f1f3f5;
+  --color-surface-200: #e9ecef;
+  --color-surface-300: #dee2e6;
+  --color-surface-400: #ced4da;
+  --color-surface-500: #adb5bd;
+  --color-surface-600: #868e96;
+  --color-surface-700: #495057;
+  --color-surface-800: #343a40;
+  --color-surface-900: #212529;
+
+  --color-warning-50: #fff9db;
+  --color-warning-500: #fab005;
+  --color-warning-600: #f59f00;
+
+  --color-danger-50: #fff5f5;
+  --color-danger-500: #fa5252;
+  --color-danger-600: #f03e3e;
+
+  --color-success-50: #ebfbee;
+  --color-success-500: #40c057;
+  --color-success-600: #37b24d;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fafbfc;
+  color: #212529;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}
+
+/* Animated gradient background */
+.hero-gradient {
+  background: linear-gradient(135deg, #1e3a8a 0%, #4263eb 40%, #5c7cfa 70%, #748ffc 100%);
+}
+
+/* Subtle card hover */
+.tool-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(66, 99, 235, 0.15);
+}
+
+/* Pulse animation for disclaimers */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+.disclaimer-pulse {
+  animation: subtle-pulse 3s ease-in-out infinite;
+}
+
+/* Textarea styling */
+textarea:focus, input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(92, 124, 250, 0.25);
+}
+
+/* Step indicator */
+.step-active {
+  background: linear-gradient(135deg, #4263eb, #5c7cfa);
+  color: white;
+}
+.step-completed {
+  background: #40c057;
+  color: white;
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: white; }
+}
